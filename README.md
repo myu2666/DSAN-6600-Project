@@ -66,6 +66,8 @@ AI opponents largely decide how challenging and fun a racing simulator feels. Un
 | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) | Rendered notebook that rebuilds the main tables and figures from `logs/` |
 | [`figures/`](figures/) | All plots in the write-ups |
 | [`logs/`](logs/) | `progress.txt` of every run discussed and the held-out evaluation CSVs |
+| [`slides/`](slides/) | Final presentation (PDF) |
+| [`videos/`](videos/) | Screen recordings: a held-out run of the final model and an Assetto Corsa gameplay clip used on the title slide |
 
 ```
 code/
@@ -319,8 +321,8 @@ Additional evidence for the CI3 failures (trajectories, stuck locations, example
 | Artifact | Where |
 | --- | --- |
 | Rendered results notebook | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) |
-| Short screencast of a held-out run | (To be added: link) |
-| Presentation slides | (To be added: link or PDF) |
+| Short screencast of a held-out run | [`videos/Assetto Corsa 2026-12-02 15-59-07.mp4`](videos/Assetto%20Corsa%202026-12-02%2015-59-07.mp4): final model, held-out run, top-down camera (about 33 s) |
+| Presentation slides | [`slides/final_presentation.pdf`](slides/final_presentation.pdf): final presentation, 8 main slides and 5 backup slides (videos shown as still frames; the clips are in [`videos/`](videos/)) |
 
 ## AI Disclosure
 
