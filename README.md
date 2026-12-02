@@ -319,7 +319,7 @@ Additional evidence for the CI3 failures (trajectories, stuck locations, example
 | Artifact | Where |
 | --- | --- |
 | Rendered results notebook | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) |
-| Short screencast of a held-out run | (To be added: link) |
+| Short screencast of a held-out run | [`videos/held_out_run_attempt.mp4`](videos/held_out_run_attempt.mp4) |
 | Presentation slides | (To be added: link or PDF) |
 
 ## AI Disclosure
