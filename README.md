@@ -321,7 +321,7 @@ Additional evidence for the CI3 failures (trajectories, stuck locations, example
 | Artifact | Where |
 | --- | --- |
 | Rendered results notebook | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) |
-| Short screencast of a held-out run | [`videos/Assetto Corsa 2026-12-02 15-59-07.mp4`](videos/Assetto%20Corsa%202026-12-02%2015-59-07.mp4): final model, held-out run, top-down camera (about 33 s) |
+| Short screencast of a held-out run | [`videos/held_out_run_attempt.mp4`](videos/held_out_run_attempt.mp4): final model, held-out run, top-down camera (about 33 s) |
 | Presentation slides | Final presentation with playable videos: [`slides/final_presentation.html`](slides/final_presentation.html) (8 main slides) and [`slides/final_presentation_with_backup.html`](slides/final_presentation_with_backup.html) (adds 5 backup slides for Q&A). GitHub shows HTML as source, so download or clone the repository and open the file in a browser (arrow keys move between slides; click a video to play it). Static copies without video: [`final_presentation.pdf`](slides/final_presentation.pdf), [`final_presentation_with_backup.pdf`](slides/final_presentation_with_backup.pdf) |
 
 ## AI Disclosure
