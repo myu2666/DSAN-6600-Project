@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching SAC to Drive a Lap in Assetto Corsa — Final Presentation</title><style>
+html,body{margin:0;height:100%;background:#202124;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden}
+section.on{visibility:visible}
+:root{--bg:#FFFFFF;--ink:#202124;--body:#3C4043;--sub:#5F6368;--prev:#8A8F98;--final:#C4512B;--fail:#A62D2D;--ci3:#2F6FBF;--panel:#F1F3F4;--rule:#DADCE0}
+section{padding:128px;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:96px;line-height:1.05;margin:0;color:var(--ink)}
+h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:64px;line-height:1.1;margin:0 0 48px;color:var(--ink)}
+h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:36px;line-height:1.25;margin:0;color:var(--ink)}
+p{font-size:36px;line-height:1.35;margin:0;color:var(--body)}
+.sub{font-size:28px;line-height:1.4;color:var(--sub)}
+.note{font-size:24px;line-height:1.4;color:var(--sub)}
+.row{display:flex;gap:64px}
+.col{display:flex;flex-direction:column;gap:28px}
+.big{font-size:88px;font-weight:700;line-height:1;color:var(--fail);margin:0}
+.tbd{color:var(--final);font-weight:700}
+table{border-collapse:collapse;width:100%}
+th{font-size:30px;font-weight:700;text-align:left;color:var(--ink);padding:18px 24px;border-bottom:3px solid var(--ink)}
+td{font-size:32px;color:var(--body);padding:20px 24px;border-bottom:1px solid var(--rule)}
+td.k{color:var(--ink);font-weight:700}
+th.prev{color:#6B7079} th.ci3{color:var(--ci3)} th.fin{color:var(--final)}
+.small th{font-size:26px;padding:12px 20px} .small td{font-size:26px;padding:12px 20px}
+.video{flex:1;background:var(--panel);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+ol.lessons{margin:0;padding-left:56px;display:flex;flex-direction:column;gap:40px}
+ol.lessons li{font-size:36px;line-height:1.35;color:var(--body)}
+ul.plain{margin:0;padding-left:36px;display:flex;flex-direction:column;gap:18px}
+ul.plain li{font-size:28px;line-height:1.4;color:var(--body)}
+img.shot{object-fit:cover}
+img.chart{object-fit:contain}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.in{animation:rise .5s ease-out both}
+.in2{animation:rise .5s ease-out .2s both}
+.result th{font-size:34px;padding:22px 28px} .result td{font-size:38px;padding:28px 28px}
+
+#bar{position:fixed;bottom:12px;right:16px;font:14px Arial,sans-serif;color:#bbb;display:flex;gap:8px;align-items:center}
+#bar button{font:14px Arial,sans-serif;background:#3c4043;color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+@media print{html,body{overflow:visible;background:#fff;height:auto}#bar{display:none}#stage{position:static;transform:none!important}section{position:relative;visibility:visible;break-after:page}}
+</style></head><body><div id="stage"><section id="cover" style="justify-content:center">
+<div class="row" style="align-items:center;gap:64px">
+<div class="col" style="flex:1;gap:40px">
+<h1>Teaching SAC to drive a lap in Assetto Corsa</h1>
+<p>Goal: one valid lap, learned only by driving</p>
+<p class="sub">Ferrari 458 GT2 at Silverstone 1967<br>Michael Yu, Seunghyun Hwang<br>DSAN 6600</p>
+</div>
+<div class="col" style="flex:none;width:860px;gap:10px">
+<video class="shot" src="../videos/Assetto%20Corsa%202026.08.11%20-%2003.26.52.03.mp4" poster="assets/steam_header.jpg" controls muted playsinline preload="metadata" aria-label="Assetto Corsa title artwork; click to play a gameplay clip of a prototype race car driving along the track" style="width:860px;height:538px;object-fit:contain;background:#000"></video>
+<p class="note">Image: Assetto Corsa (Kunos Simulazioni), Steam store header<br>Click to play gameplay clip</p>
+</div>
+</div>
+
+</section>
+<section id="method">
+<h2>How SAC drives the game</h2>
+<svg aria-label="Control loop: Assetto Corsa sends a 10-value observation to the SAC agent, which sends back throttle/brake and steering every 60 to 80 ms. Every step is stored in a replay buffer, and the agent is updated from it after each episode while the car is braked." viewBox="0 0 1664 560" style="width:1664px;height:560px">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#202124"/></marker></defs>
+<rect x="0" y="40" width="380" height="210" fill="#F1F3F4"/>
+<text x="190" y="135" text-anchor="middle" font-family="Arial" font-size="38" font-weight="700" fill="#202124">Assetto Corsa</text>
+<text x="190" y="185" text-anchor="middle" font-family="Arial" font-size="28" fill="#5F6368">real-time game</text>
+<rect x="1284" y="40" width="380" height="210" fill="#F1F3F4"/>
+<text x="1474" y="135" text-anchor="middle" font-family="Arial" font-size="38" font-weight="700" fill="#202124">SAC agent</text>
+<text x="1474" y="185" text-anchor="middle" font-family="Arial" font-size="28" fill="#5F6368">actor + 2 critics</text>
+<line x1="380" y1="95" x2="1276" y2="95" stroke="#202124" stroke-width="4" marker-end="url(#ah)"/>
+<text x="832" y="72" text-anchor="middle" font-family="Arial" font-size="30" fill="#202124">observation: 10 values from telemetry</text>
+<line x1="1284" y1="200" x2="388" y2="200" stroke="#202124" stroke-width="4" marker-end="url(#ah)"/>
+<text x="832" y="244" text-anchor="middle" font-family="Arial" font-size="30" fill="#202124">action: throttle/brake + steering, every ~60–80 ms</text>
+<line x1="600" y1="262" x2="600" y2="396" stroke="#5F6368" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="616" y="340" font-family="Arial" font-size="26" fill="#5F6368">store every step</text>
+<rect x="420" y="404" width="420" height="140" fill="#F1F3F4"/>
+<text x="630" y="466" text-anchor="middle" font-family="Arial" font-size="34" font-weight="700" fill="#202124">Replay buffer</text>
+<text x="630" y="510" text-anchor="middle" font-family="Arial" font-size="26" fill="#5F6368">(state, action, reward, next state)</text>
+<polyline points="840,474 1474,474 1474,258" fill="none" stroke="#C4512B" stroke-width="4" marker-end="url(#ah)"/>
+<text x="1157" y="520" text-anchor="middle" font-family="Arial" font-size="28" fill="#C4512B">gradient updates after each episode, car braked</text>
+</svg>
+<p class="sub" style="margin-top:24px">Reward pays lap progress and speed, with penalties for stopping, leaving the track and crashing. 50 ms is the configured minimum step; in practice a step took 60–80 ms.</p>
+
+</section>
+<section id="baseline">
+<h2>The baseline moved less as training continued</h2>
+<img class="chart in" src="assets/baseline_speed.png" alt="CI2 baseline, overnight run: average speed per episode falls from about 3.4 km/h to 0.8 km/h over 570 episodes" style="width:1664px;height:560px">
+<p style="margin-top:24px">Likely cause: the reward did not pay for progress, and random warm-up actions braked half the time, so the replay buffer held almost no real driving.</p>
+
+</section>
+<section id="ci3">
+<h2>CI3: exploration changed the training data</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:548px;flex:none;gap:30px">
+<p>Warm-up actions lean toward throttle and are held 5–15 steps</p>
+<p>Inputs scaled to about [−1, 1]</p>
+<p class="sub">Same version also ran updates between episodes and paid for lap progress</p>
+<div class="col" style="gap:8px;margin-top:20px">
+<p style="font-weight:700;color:#202124">Held-out: median 97.6% of the lap</p>
+<p class="sub" style="color:#A62D2D">but 0 / 20 valid laps: the car left the track on every lap</p>
+</div>
+</div>
+<div class="col" style="flex:1;gap:12px">
+<img class="chart in" src="assets/ablation.png" alt="Ablation, median average speed per training episode: in the random warm-up phase 2.7 km/h with uniform random actions vs 31.6 km/h with structured exploration; after the policy takes over 23.7 vs 34.0 km/h" style="width:1060px;height:571px">
+<p class="note">Ablation on training logs: same code and 39k-step budget, only the warm-up actions differ; the two runs used machines with different step times (about 80 vs 62 ms)</p>
+</div>
+</div>
+
+</section>
+<section id="offtrack">
+<h2>Remaining problem: leaving the track</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="width:800px;flex:none;gap:12px">
+<img class="shot in" src="assets/cut_detected.png" alt="Top-down game view during training: the red car is on the grass off the track and the game shows ‘Cut detected, lap will not count’" style="width:800px;height:416px">
+<p class="note">Training episode: the game flags a cut, and the lap no longer counts</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p>Final reward change: beyond 7 m from the racing line, progress reward fades and every step costs 0.2</p>
+<img class="chart in2" src="assets/first_corner.png" alt="Share of training episodes: ended at the first corner 41% with off-track terms off vs 5% with them on; got past the first corner 17% vs 45%" style="width:808px;height:422px">
+<p class="note">Exploratory: training episodes, one seed each, 198 vs 298 episodes, second run resumed once</p>
+</div>
+</div>
+
+</section>
+<section id="final">
+<h2>Held-out: the final model stops early</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:none;width:1000px;gap:12px">
+<img class="chart in" src="assets/heldout_strip.png" alt="Farthest progress in 20 held-out episodes per model: CI2 baseline never moved; CI3 model reached 69–100% with 5 invalid finish-line crossings; final model mostly stopped at 7–9% of the lap, best 52%" style="width:1000px;height:577px">
+<p style="font-weight:700;color:#A62D2D">0 / 20 valid laps for every model</p>
+<p class="note">20 held-out episodes per model, deterministic policy, one training seed</p>
+</div>
+<img class="chart in2" src="assets/track_map.png" alt="Track map of Silverstone 1967 from the start line: the CI3 model’s median episode covers 97.6% of the lap; the final model’s median episode stops at 8%, on the opening straight before the first corner, and its lap becomes invalid at a median 5.5%" style="width:560px;height:656px">
+</div>
+
+</section>
+<section id="demo">
+<h2>Final model: one held-out lap attempt</h2>
+<div class="video" style="background:none">
+<video src="../videos/Assetto%20Corsa%202026-12-02%2015-59-07.mp4" poster="assets/demo_poster.jpg" controls muted playsinline preload="metadata" aria-label="Top-down clip of the final model's held-out run: the red car drives down the start straight, reaches the first corner and ends up on the grass" style="width:896px;height:560px;object-fit:contain;background:#000"></video>
+<p class="sub">Final model, held-out run, top-down camera (Click to play)</p>
+</div>
+<p class="sub" style="margin-top:24px">Watch the first corner, and where the car leaves the track</p>
+
+</section>
+<section id="takeaways">
+<h2>What we learned</h2>
+<ol class="lessons">
+<li><b style="color:#202124">Exploration changed the driving data in the replay buffer.</b> Random warm-up speed rose from 2.7 to 31.6 km/h, and together with the shared fixes the policy went from 0.03% to 97.6% of the lap.</li>
+<li><b style="color:#202124">Training gains did not carry over to held-out runs.</b> The off-track reward got more training episodes past the first corner, but the final deterministic policy stopped at 8% of the lap, where CI3 reached 97.6%.</li>
+</ol>
+<div class="col" style="gap:10px;margin-top:64px">
+<p class="sub" style="font-weight:700;color:#C4512B">Next experiment</p>
+<p>Choose checkpoints by held-out evaluation, and penalize the step where the lap becomes invalid instead of a fixed 7 m distance, possibly train with added rewards on racing line.</p>
+</div>
+
+</section>
+<section id="bk_runs">
+<h2>Backup: every run behind the talk</h2>
+<table class="small">
+<tr><th>Run</th><th>What changed</th><th>Steps</th><th>What it showed</th></tr>
+<tr><td class="k">Overnight baseline</td><td>Original reward</td><td>570k</td><td>Speed fell 3.4 to 0.8 km/h</td></tr>
+<tr><td class="k">reward_check_2 + resume</td><td>Revised reward (CI2 baseline)</td><td>149k</td><td>Kept moving, never past 2.5% of the lap</td></tr>
+<tr><td class="k">ci3_track_start + resume</td><td>Exploration, scaling, shared fixes (CI3)</td><td>141k</td><td>Held-out: 97.6% median, 5/20 crossed, 0/20 valid</td></tr>
+<tr><td class="k">ci3_norm_only</td><td>Ablation: uniform warm-up actions</td><td>39k</td><td>Warm-up speed 2.7 vs 31.6 km/h</td></tr>
+<tr><td class="k">ci5_run_20261128</td><td>Off-track terms off (bug)</td><td>284k</td><td>41% of training episodes end at the first corner</td></tr>
+<tr><td class="k">almost_final_1 + resume</td><td>Off-track and crash terms on</td><td>489k</td><td>5% end at the first corner; best 68% of the lap</td></tr>
+<tr><td class="k">almost_final_1_resume_2</td><td>Continued, same settings (final)</td><td>124k</td><td>Held-out: 0/20 valid, median progress 8.0%</td></tr>
+</table>
+<p class="note" style="margin-top:24px">All runs: SAC, seed 0, Ferrari 458 GT2 at Silverstone 1967. A resumed run starts with an empty replay buffer. Stretch goal (not reached): the built-in AI’s 1:25.454, set on faster tires than ours.</p>
+
+</section>
+<section id="bk_ci3">
+<h2>Backup: what changed between CI2 and CI3</h2>
+<table class="small">
+<tr><th>Setting</th><th class="prev">CI2 baseline</th><th class="ci3">CI3</th></tr>
+<tr><td class="k">Warm-up throttle/brake</td><td>Uniform in [−1, 1]: brakes half the time</td><td>Uniform in [−0.2, 1]</td></tr>
+<tr><td class="k">Warm-up steering</td><td>Uniform in [−1, 1]</td><td>Uniform in [−0.5, 0.5]</td></tr>
+<tr><td class="k">Warm-up action held for</td><td>1 step</td><td>5–15 steps</td></tr>
+<tr><td class="k">Inputs</td><td>Raw (coordinates up to ±1,000 m)</td><td>Scaled to about [−1, 1]</td></tr>
+<tr><td class="k">Gradient updates</td><td>Every 50 steps while the car kept driving</td><td>After each episode, car braked</td></tr>
+<tr><td class="k">Stuck penalty; reversing over the line</td><td>−40; counted as a lap</td><td>−100; ends the episode</td></tr>
+<tr><td class="k">Step time</td><td>Not fixed (17–92 ms)</td><td>50 ms minimum (60–80 ms measured)</td></tr>
+</table>
+<p class="note" style="margin-top:24px">Ablation (training logs, same 39k-step budget, different machines): warm-up median speed 2.7 km/h with uniform actions vs 31.6 km/h with structured exploration.</p>
+
+</section>
+<section id="bk_reward">
+<h2>Backup: final reward terms and training metrics</h2>
+<div class="row" style="gap:56px">
+<ul class="plain" style="flex:1">
+<li>Beyond 7 m from the racing line, positive reward fades (to 30% at 15 m) and each step costs up to 0.2</li>
+<li>Reward for moving back toward the track (cancels out if the car goes out and back)</li>
+<li>Low-speed penalty grows near the track edge</li>
+<li>Crash: −0.5 per km/h lost in a sudden stop, at most −30</li>
+<li>Episode ends after 60 s without progress (−100)</li>
+</ul>
+<table class="small" style="flex:1.2;width:auto">
+<tr><th>Training episodes</th><th class="prev">Terms off</th><th class="fin">Terms on</th></tr>
+<tr><td class="k">Episodes</td><td>198</td><td>298</td></tr>
+<tr><td class="k">End at the first corner</td><td>41%</td><td>5%</td></tr>
+<tr><td class="k">Get past the first corner</td><td>17%</td><td>45%</td></tr>
+<tr><td class="k">Crashes per episode</td><td>3.2</td><td>1.7</td></tr>
+<tr><td class="k">Lap marked invalid</td><td>99%</td><td>89%</td></tr>
+<tr><td class="k">End stalled (60 s)</td><td>21%</td><td>22%</td></tr>
+<tr><td class="k">Best progress</td><td>55%</td><td>68%</td></tr>
+</table>
+</div>
+<p class="note" style="margin-top:24px">Exploratory: one seed each, different budgets; the terms-on run was resumed once with an empty replay buffer. Not a controlled ablation.</p>
+
+</section>
+<section id="bk_final_train">
+<h2>Backup: final reward training, 613k steps</h2>
+<img class="chart in" src="assets/final_training.png" alt="Final reward settings, three consecutive runs: farthest progress per training episode over 613,000 steps; the 25-episode median rises to about 15–20% of the lap by 200,000 steps and then stays flat; the best episode reaches 68%" style="width:1664px;height:500px">
+<div class="row" style="gap:56px;margin-top:28px">
+<p style="flex:1;font-size:32px"><b style="color:#202124">0 completed laps</b> in 366 training episodes (13.8 h)</p>
+<p style="flex:1;font-size:32px"><b style="color:#202124">Median ~15%</b> of the lap after 200k steps; best 68%</p>
+<p style="flex:1;font-size:32px"><b style="color:#A62D2D">Lap invalid in 90%</b> of episodes, median 7% into the lap</p>
+</div>
+<p class="note" style="margin-top:20px">Training episodes, one seed, resumed twice (empty replay buffer each time).</p>
+
+</section>
+<section id="bk_failures">
+<h2>Backup: where CI3 training episodes ended</h2>
+<div class="row" style="gap:64px">
+<img class="chart" src="assets/ci3_endings_map.png" alt="Top-down track map of where CI3 training episodes ended: clusters on the opening straight at 5–9% of the lap, at the first corner near 12.5%, and at a kink near 27.5%" style="width:580px;height:600px">
+<ul class="plain" style="flex:1">
+<li>Clusters: opening straight (5–9% of the lap), first corner (~12.5%), a kink (~27.5%)</li>
+<li>The final deterministic CI3 policy got much further than its training episodes, which mix many intermediate policies and sampled actions</li>
+<li>One training seed per run</li>
+<li>Real-time training on one laptop, 60–80 ms per step</li>
+</ul>
+</div>
+
+</section>
+</div>
+<div id="bar"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="num"></span><button id="next" aria-label="Next slide">&#8594;</button><button id="fs">Full screen</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage section')],stage=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j!==i)s.querySelectorAll('video').forEach(v=>v.pause());});document.getElementById('num').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)&&e.target.tagName!=='VIDEO'){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
