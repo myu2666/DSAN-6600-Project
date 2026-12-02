@@ -66,7 +66,7 @@ AI opponents largely decide how challenging and fun a racing simulator feels. Un
 | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) | Rendered notebook that rebuilds the main tables and figures from `logs/` |
 | [`figures/`](figures/) | All plots in the write-ups |
 | [`logs/`](logs/) | `progress.txt` of every run discussed and the held-out evaluation CSVs |
-| [`slides/`](slides/) | Final presentation, with and without backup slides: HTML with playable videos (images in `slides/assets/`, videos from `videos/`) and PDF copies |
+| [`slides/`](slides/) | Final presentation, with and without backup slides: self-contained HTML with playable videos, and PDF copies |
 | [`videos/`](videos/) | Screen recordings: a held-out run of the final model and an Assetto Corsa gameplay clip used on the title slide |
 
 ```
@@ -322,7 +322,7 @@ Additional evidence for the CI3 failures (trajectories, stuck locations, example
 | --- | --- |
 | Rendered results notebook | [`notebooks/results_demo.ipynb`](notebooks/results_demo.ipynb) |
 | Short screencast of a held-out run | [`videos/held_out_run_attempt.mp4`](videos/held_out_run_attempt.mp4): final model, held-out run, top-down camera (about 33 s) |
-| Presentation slides | Final presentation with playable videos: [`slides/final_presentation.html`](slides/final_presentation.html) (8 main slides) and [`slides/final_presentation_with_backup.html`](slides/final_presentation_with_backup.html) (adds 5 backup slides for Q&A). GitHub shows HTML as source, so download or clone the repository and open the file in a browser (arrow keys move between slides; click a video to play it). Static copies without video: [`final_presentation.pdf`](slides/final_presentation.pdf), [`final_presentation_with_backup.pdf`](slides/final_presentation_with_backup.pdf) |
+| Presentation slides | Final presentation with playable videos: [`slides/final_presentation.html`](slides/final_presentation.html) (8 main slides) and [`slides/final_presentation_with_backup.html`](slides/final_presentation_with_backup.html) (adds 5 backup slides for Q&A). Each file is self-contained (images and clips embedded), so it can be downloaded alone and opened in a browser; GitHub itself shows HTML as source. Arrow keys move between slides; click a video to play it. Static copies without video: [`final_presentation.pdf`](slides/final_presentation.pdf), [`final_presentation_with_backup.pdf`](slides/final_presentation_with_backup.pdf) |
 
 ## AI Disclosure
 
