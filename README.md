@@ -324,4 +324,4 @@ Additional evidence for the CI3 failures (trajectories, stuck locations, example
 
 ## AI Disclosure
 
-Claude (Anthropic) was used to edit the write-ups and their structure, to help with the analysis and plotting scripts, `evaluate.py` and the environment and training-loop changes, to analyze the logs, and to suggest debugging ideas and code fixes. All results come from our own training runs, and the numbers and figures were checked against the files in `logs/`.
+Claude (Anthropic) was used to edit the README structure, to help with plotting scripts, to analyze the logs, and to suggest debugging ideas and code fixes. All results come from our own training runs, and the numbers and figures were checked against the files in `logs/`.
